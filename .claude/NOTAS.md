@@ -33,13 +33,26 @@ computadoras; lo esencial está aquí. Al final de cada sesión se agrega una en
 ## 3. Qué falta / siguientes pasos
 
 Fase 0 · Cimientos
-1. Revisión del esqueleto por el profesor → commit y push de `desarrollo-2027` y de la etiqueta.
-2. Crear el repo `IA-UNISON/preview` + secreto `PREVIEW_TOKEN` para la vista previa.
+1. ~~Commit y push de `desarrollo-2027`~~ (hecho, `6f9a6a2`). La etiqueta `legado-2026` sigue solo local.
+2. ~~Vista previa~~ Hecho el 2026-11-28: repo `IA-UNISON/preview` (Pages desde `gh-pages`) y secreto
+   `PREVIEW_TOKEN` (token fine-grained del profesor, solo Contents en `preview`). Cada push a
+   `desarrollo-2027` publica en <https://ia-unison.github.io/preview/>.
 3. Al publicar como oficial: la rama por omisión es `master` (Jekyll). Habrá que cambiar Pages a
    «GitHub Actions» y llevar el sitio nuevo a `main` (o ajustar `publicar.yml` a `master`).
-4. Crear `IA-UNISON/profesores` (privado) y la organización `IA-UNISON-2027-1` (equipos
-   `profesores`, `grupo-1`, `grupo-2`; repo `avisos` con Discussions). Falta el usuario de GitHub
-   del coprofesor.
+4. ~~`IA-UNISON/profesores`~~ creado el 2026-11-28 (privado, solo estructura; va lado a lado con este
+   repo en `version-2027/`). Organización `IA-UNISON-2027-1` creada por el profesor (2026-11-28, plan Free):
+   permiso base de miembros *none*, los miembros no crean repos; equipos `profesores` (closed),
+   `grupo-1` y `grupo-2` (secret, vacíos: sus miembros son solo estudiantes, los scripts los
+   recorren); repo privado `avisos` con Discussions (profesores admin, grupos read). Las categorías
+   son las de omisión (Announcements, Q&A, General…); renombrarlas en español solo se puede desde
+   la web.
+- Samuel González = `vbrz2312`. Invitado (2026-11-28) al equipo `profesores` de ambas orgs. En
+  IA-UNISON el equipo `profesores` tiene *maintain* en `profesores` y en el sitio, y *write* en
+  `preview`; en IA-UNISON-2027-1 es *maintainer* del equipo. Pendiente: que acepte las invitaciones.
+  Pendiente también: hacerlo *owner* de IA-UNISON-2027-1 (el profesor lo hace desde la web; no
+  ampliar permisos del token de `gh`: mínimo privilegio).
+- Eduardo Acuña (`eduardo-acuna-unison`) sigue como owner de IA-UNISON a propósito: ha impartido
+  el curso y puede volver a darlo, así que ver `profesores` es correcto.
 
 Fase 1 · Entregas: generador de plantillas de laboratorio, lab 3 (A*) como piloto y scripts
 `inscribir`, `repartir`, `cerrar`, `recolectar`, `sorteo`, `publicar_calificaciones`, probados con
@@ -83,6 +96,6 @@ Fase 2 · Semanas 1–4 completas antes de iniciar. Fase 3 · el resto, con 2 se
 - Juego común del torneo (lab 4).
 - Cuándo se publican las soluciones de las hojas de ejercicios.
 - Texto final de la política de IA y pesos, con el coprofesor.
-- Usuario de GitHub y correo de Samuel González; horario y salón de cada grupo.
+- Correo de Samuel González; horario y salón de cada grupo.
 - Final en la semana 14 o en el periodo oficial.
 - Fechas de apertura y cierre de cada lab (`laboratorios.ts` tiene una propuesta inicial).
