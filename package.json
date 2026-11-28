@@ -1,0 +1,17 @@
+{
+  "name": "ia-curso",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "sitio",
+    "presentaciones"
+  ],
+  "scripts": {
+    "sitio": "npm run dev -w sitio",
+    "presentacion": "npm run dev -w presentaciones --",
+    "construir": "node herramientas/construir.mjs"
+  },
+  "engines": {
+    "node": ">=22.23.4"
+  }
+}

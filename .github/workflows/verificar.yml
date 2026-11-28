@@ -1,0 +1,35 @@
+name: Verificar
+
+on:
+  push:
+    branches-ignore: [gh-pages]
+  pull_request:
+
+jobs:
+  verificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Instalar dependencias
+        run: |
+          uv sync --group dev
+          npm ci
+      - name: Pruebas (marca, autoevaluación, nada privado)
+        run: uv run pytest -q
+      - name: Fórmulas de las presentaciones
+        run: node herramientas/revisar_katex.mjs
+      - name: Construir sitio y presentaciones
+        run: node herramientas/construir.mjs
+      - name: Revisar enlaces
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --offline --no-progress --root-dir "${{ github.workspace }}/_construccion" "_construccion/**/*.html"
+          fail: true

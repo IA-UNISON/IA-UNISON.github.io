@@ -1,0 +1,40 @@
+---
+layout: ../layouts/Pagina.astro
+titulo: Cómo entregar
+antetitulo: Laboratorios en GitHub · paso a paso
+seccion: entregar
+---
+import { curso } from '../datos/curso'
+
+Cada laboratorio vive en **un repositorio privado tuyo** dentro de la organización <code>{curso.orgSemestre}</code>. Solo tú y los profesores pueden verlo. No hay que hacer *fork* de nada.
+
+## Antes de la primera semana
+
+1. Crea una cuenta en [GitHub](https://github.com) si no tienes una. Usa un nombre de usuario que te identifique.
+2. Llena el formulario de registro del curso con tu usuario de GitHub, tu expediente y tu grupo (el enlace se da en la primera clase).
+3. Acepta la invitación a la organización <code>{curso.orgSemestre}</code> que llegará a tu correo.
+4. Instala [Git](https://git-scm.com), [uv](https://docs.astral.sh/uv/) y un editor (recomendamos VS Code). Comprueba que `git --version` y `uv --version` funcionan en tu terminal.
+5. En la organización aparecerán tu repositorio `expediente-<tu-usuario>` (calificaciones) y el foro `avisos`, donde se publican las fechas de entrega y puedes preguntar dudas.
+
+## Cada laboratorio
+
+1. Cuando se abre un laboratorio, aparece tu repositorio `labNN-<tu-usuario>`. Clónalo:
+   ```bash
+   git clone https://github.com/IA-UNISON-2027-1/lab03-tu-usuario.git
+   cd lab03-tu-usuario
+   uv sync
+   ```
+2. Lee el `README.md`: ahí está el enunciado. Completa el código en `src/`.
+3. Corre las pruebas públicas en tu máquina tantas veces como quieras:
+   ```bash
+   uv run pytest
+   ```
+4. Haz *commit* y *push* seguido, no solo al final. Cada *push* corre las pruebas en GitHub Actions (la palomita verde o la cruz roja junto a tu commit).
+5. Llena la sección **«Uso de IA generativa»** del `README.md`.
+6. Al cierre, tu repositorio pasa a solo lectura y se toma el último *commit* anterior a la hora límite. No hace falta avisar que entregaste.
+
+## La calificación
+
+- Además de las pruebas públicas hay **pruebas ocultas** que revisan casos que no viste. Que pasen las públicas no garantiza la calificación completa: prueba tu código con tus propios casos.
+- La retroalimentación del profesor llega como comentarios en el *pull request* «Retroalimentación» de tu repositorio.
+- La nota aparece en `CALIFICACIONES.md` de tu expediente.

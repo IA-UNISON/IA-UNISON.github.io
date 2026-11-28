@@ -1,0 +1,45 @@
+---
+// Hojas de ejercicios: una por semana en ejercicios/sNN.md (raíz del repositorio).
+// Se publican como página; el PDF se obtiene imprimiendo desde el navegador (hoja de estilo de impresión).
+// Las soluciones NO van aquí: viven en el repositorio privado IA-UNISON/profesores.
+import Base from '../../layouts/Base.astro'
+import Icono from '../../components/Icono.astro'
+import { semanas } from '../../datos/curso'
+import { url } from '../../lib/rutas'
+
+export async function getStaticPaths() {
+  const hojas = import.meta.glob<any>('../../../../ejercicios/s[0-9][0-9]*.md', { eager: true })
+  return Object.entries(hojas).map(([ruta, mod]) => {
+    const hoja = ruta.split('/').pop()!.replace(/\.md$/, '')
+    return { params: { hoja }, props: { mod, hoja } }
+  })
+}
+const { mod, hoja } = Astro.props
+const { Content, frontmatter: fm } = mod
+const s = semanas.find(x => x.num === Number(hoja.slice(1, 3)))
+---
+<Base titulo={fm.titulo} seccion="semanas">
+  <div class="contenedor hoja">
+    <nav class="migas no-imprimir"><a href={url('')}>Inicio</a> / {s && <a href={url(`semanas/${s.slug}/`)}>Semana {s.num}</a>} / Ejercicios</nav>
+    <header>
+      <div class="antetitulo">Inteligencia Artificial · Hoja de ejercicios{s && ` · Semana ${s.num}`}</div>
+      <h1>{fm.titulo}</h1>
+      <button type="button" class="boton boton--suave no-imprimir" onclick="window.print()"><Icono nombre="pdf" /> Imprimir o guardar como PDF</button>
+    </header>
+    <article class="prosa"><Content /></article>
+  </div>
+</Base>
+
+<style>
+  .hoja { padding-top: 32px; }
+  .migas { font-size: 0.85rem; color: var(--suave); margin-bottom: 24px; }
+  .migas a { color: var(--tenue); text-decoration: none; }
+  header { margin-bottom: 32px; }
+  header h1 { margin: 10px 0 18px; }
+  .prosa :global(ol > li) { margin-bottom: 1em; }
+  @media print {
+    :global(.encabezado), :global(.pie), :global(.vista-previa), .no-imprimir { display: none !important; }
+    .hoja { padding: 0; }
+    :global(body) { font-size: 11pt; }
+  }
+</style>

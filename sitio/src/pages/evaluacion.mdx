@@ -1,0 +1,39 @@
+---
+layout: ../layouts/Pagina.astro
+titulo: Evaluación
+antetitulo: Cómo se califica · Semestre 2027-1
+seccion: evaluacion
+---
+import { url as ruta } from '../lib/rutas'
+
+Los dos grupos tienen **los mismos laboratorios, quizzes y exámenes, en las mismas semanas y con las mismas rúbricas**.
+
+| Componente | Peso | Dónde | Descripción |
+|---|:-:|:-:|---|
+| Laboratorios (8) | 30 % | GitHub | Tu repositorio privado, con pruebas automáticas y retroalimentación en el *pull request*. Cuenta el mejor 80 %. Hay defensa oral por sorteo. |
+| Quizzes en clase (4) | 15 % | Presencial | 15–20 minutos, en papel y sin dispositivos, en la hora de ejercicios de las semanas 3, 5, 9 y 11. Cuentan los mejores 3 de 4. |
+| Examen parcial | 20 % | Presencial | Semana 7, 2 horas, sobre las semanas 1–6. Se permite una hoja de fórmulas propia. |
+| Examen final | 30 % | Presencial | Semana 14 o periodo oficial, acumulativo. Si tu final es mayor que tu parcial, lo sustituye. |
+| Notas del curso | 5 % | GitHub | Entradas breves sobre lo que aprendiste, incluyendo un error que cometiste y cómo lo corregiste. |
+
+**Requisito para aprobar:** un promedio de laboratorios de al menos 60.
+
+Tus calificaciones aparecen en el archivo `CALIFICACIONES.md` de tu repositorio privado `expediente-<tu-usuario>`, que solo tú y los profesores pueden ver.
+
+## Defensa oral
+
+Al cerrar cada laboratorio se sortean cinco estudiantes por grupo para una entrevista de 8 a 10 minutos en la hora de laboratorio. Todos pasan al menos una vez en el semestre. Te voy a pedir que expliques tu propio código: qué hace una función, por qué elegiste una heurística, qué pasa si cambias un parámetro.
+
+Si en la defensa no puedes explicar lo que entregaste, la calificación de ese laboratorio se multiplica por un factor entre 0.5 y 1, según lo que sí pudiste explicar.
+
+## Quizzes
+
+Los quizzes son la forma de comprobar que entiendes lo que programas. Se basan en las hojas de ejercicios y en los laboratorios: si resolviste los ejercicios por tu cuenta, no tendrás sorpresas. No se publican antes ni después de aplicarse.
+
+## Autoevaluación
+
+Los cuestionarios de autoevaluación de cada semana **no cuentan para la calificación**. Úsalos para saber si estás listo para el quiz.
+
+## Uso de IA generativa
+
+Lee la <a href={ruta('politica-ia/')}>política de uso de IA generativa</a>. Resumen: puedes usarla como consultor, no como autor, y cada laboratorio incluye una sección donde declaras cómo la usaste.

@@ -1,0 +1,32 @@
+---
+import Pagina from '../layouts/Pagina.astro'
+import { bibliografia, type Obra } from '../datos/bibliografia'
+const grupos: [string, Obra[]][] = [
+  ['Textos principales', bibliografia.filter(b => b.tipo === 'principal')],
+  ['Textos complementarios', bibliografia.filter(b => b.tipo === 'complementaria')],
+]
+---
+<Pagina titulo="Bibliografía" antetitulo="Lecturas del curso" seccion="bibliografia">
+  <p>Las lecturas de cada semana indican capítulos concretos de estas obras. Las marcadas como <span class="libre">libre</span> están disponibles gratis y legalmente en línea.</p>
+  {grupos.map(([nombre, obras]) => (
+    <section>
+      <h2>{nombre}</h2>
+      <ul class="obras">
+        {obras.map(o => (
+          <li>
+            <span>{o.autores} ({o.anio}). <em>{o.url ? <a href={o.url} target="_blank" rel="noopener">{o.titulo}</a> : o.titulo}</em>. {o.editorial}.</span>
+            {o.libre && <span class="libre">libre</span>}
+            {o.nota && <span class="nota">{o.nota}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Pagina>
+
+<style>
+  .obras { list-style: none; padding: 0; }
+  .obras li { padding: 14px 0; border-bottom: 1px solid var(--linea); }
+  .nota { display: block; color: var(--tenue); font-size: 0.92rem; margin-top: 4px; }
+  .libre { display: inline-block; margin-left: 8px; font: 650 0.66rem/1 var(--f-titulo); letter-spacing: .08em; text-transform: uppercase; color: #3F7F2E; background: var(--tinte-verde); padding: 4px 8px; border-radius: 20px; vertical-align: 2px; }
+</style>

@@ -1,6 +1,36 @@
-_site/
-.sass-cache/
-.jekyll-metadata
-Gemfile.lock
-*.gem
-*.DS_Store
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# LaTeX auxiliares
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.log
+*.out
+*.toc
+
+# Privado: nunca en este repo (vive en IA-UNISON/profesores)
+soluciones/
+pruebas_ocultas/
+quizzes/
+calificaciones*
+alumnos*.csv
+
+# Construcción
+_construccion/
+
+# Node, Astro y Slidev
+node_modules/
+sitio/dist/
+sitio/.astro/
+presentaciones/dist/
+presentaciones/.slidev/
+presentaciones/components.d.ts

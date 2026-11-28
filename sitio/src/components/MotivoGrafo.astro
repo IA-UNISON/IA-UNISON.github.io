@@ -1,0 +1,21 @@
+---
+// Motivo gráfico del curso (mismo algoritmo que presentaciones/components/MotivoGrafo.vue):
+// grafo de estados, nodos expandidos por la búsqueda y el camino más corto en dorado.
+import { motivoGrafo } from '../../../presentaciones/components/motivoGrafo'
+
+interface Props { ancho?: number; alto?: number; n?: number; semilla?: number; clase?: string }
+const { ancho: W = 560, alto: H = 520, n = 70, semilla = 7, clase = '' } = Astro.props
+const { nodos, aristas } = motivoGrafo(W, H, n, semilla)
+const f = (v: number) => v.toFixed(1)
+---
+<svg class={clase} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  {aristas.filter(e => !e.enCamino).map(e => (
+    <line x1={f(nodos[e.a].x)} y1={f(nodos[e.a].y)} x2={f(nodos[e.b].x)} y2={f(nodos[e.b].y)} stroke="#8DA3C9" stroke-width="1.4" opacity="0.35" />
+  ))}
+  {aristas.filter(e => e.enCamino).map(e => (
+    <line x1={f(nodos[e.a].x)} y1={f(nodos[e.a].y)} x2={f(nodos[e.b].x)} y2={f(nodos[e.b].y)} stroke="#E1B73D" stroke-width="3" stroke-linecap="round" />
+  ))}
+  {nodos.map(p => p.enCamino
+    ? <circle cx={f(p.x)} cy={f(p.y)} r={f(p.r + 2)} fill="#E1B73D" />
+    : <circle cx={f(p.x)} cy={f(p.y)} r={f(p.r)} fill={p.explorado ? '#496EA5' : 'none'} stroke="#8DA3C9" stroke-width="1.8" opacity="0.8" />)}
+</svg>

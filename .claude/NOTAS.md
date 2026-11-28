@@ -1,0 +1,88 @@
+# Notas para continuar el trabajo con Claude Code
+
+Última actualización: 2026-11-28. Este archivo está en un **repositorio público**: aquí no van
+soluciones, enunciados de quizzes o exámenes, calificaciones ni tokens. Lo privado vive en
+`IA-UNISON/profesores`.
+
+Al empezar una sesión en otra computadora, pídele a Claude: *«Lee `.claude/NOTAS.md` y
+`presentaciones/NOTACION.md` antes de empezar»*. La memoria automática de Claude no viaja entre
+computadoras; lo esencial está aquí. Al final de cada sesión se agrega una entrada a
+`.claude/BITACORA.md` y, si cambió el estado o un acuerdo, se actualiza este archivo.
+
+## 1. Contexto
+
+- Curso de Inteligencia Artificial, LCC-UNISON, semestre **2027-1**: **dos grupos de 30–40**, dos
+  profesores (Julio Waissman, grupo 1; Samuel González, grupo 2), **el mismo material, las mismas fechas relativas y las mismas evaluaciones**.
+- Semestre de 16 semanas × 5 h; se planea sobre **14** y las semanas 15–16 son colchón o tema extra.
+- Aprendizaje Automático y Redes Neuronales son optativas en la LCC: este curso da 2 semanas de ML
+  y 2 de redes neuronales y LLMs.
+- El diseño (temario, evaluación, comparación internacional) está en el reporte
+  `revision-cursos-ia.pdf` (fuera de este repo, en la carpeta de trabajo del profesor).
+- El stack se copió y adaptó de `ml-unison/ml-unison.github.io` (curso de Reconocimiento de
+  Patrones del mismo profesor). Si algo no está documentado aquí, ver cómo se resolvió allá.
+
+## 2. Estado actual
+
+- 2026-11-28: esqueleto en la rama local `desarrollo-2027` (sin push). Sitio Astro con inicio,
+  temario de 14 + 1 semanas, página por semana, laboratorios, evaluación, política de IA,
+  bibliografía y «Cómo entregar». Tema Slidev con el motivo `MotivoGrafo` (grafo + camino de la
+  búsqueda) y la plantilla `s00-00-plantilla.md`. Pruebas y construcción pasan.
+- Etiqueta local `legado-2026` en el último commit del sitio Jekyll (`master`), sin push.
+- Ninguna semana tiene material todavía (`materiales.ts` vacío).
+
+## 3. Qué falta / siguientes pasos
+
+Fase 0 · Cimientos
+1. Revisión del esqueleto por el profesor → commit y push de `desarrollo-2027` y de la etiqueta.
+2. Crear el repo `IA-UNISON/preview` + secreto `PREVIEW_TOKEN` para la vista previa.
+3. Al publicar como oficial: la rama por omisión es `master` (Jekyll). Habrá que cambiar Pages a
+   «GitHub Actions» y llevar el sitio nuevo a `main` (o ajustar `publicar.yml` a `master`).
+4. Crear `IA-UNISON/profesores` (privado) y la organización `IA-UNISON-2027-1` (equipos
+   `profesores`, `grupo-1`, `grupo-2`; repo `avisos` con Discussions). Falta el usuario de GitHub
+   del coprofesor.
+
+Fase 1 · Entregas: generador de plantillas de laboratorio, lab 3 (A*) como piloto y scripts
+`inscribir`, `repartir`, `cerrar`, `recolectar`, `sorteo`, `publicar_calificaciones`, probados con
+cuentas ficticias.
+
+Fase 2 · Semanas 1–4 completas antes de iniciar. Fase 3 · el resto, con 2 semanas de ventaja.
+
+## 4. Acuerdos de operación
+
+- **Cada push a `main` publica para los alumnos.** Erratas: directo a `main`. Cambios grandes: rama
+  `desarrollo-2027` (vista previa) y PR que aprueba el otro profesor.
+- Antes de `git push`, merge o cualquier acción en GitHub (crear repos, invitar, etc.), preguntar.
+  Commits en español, descriptivos.
+- **Nada privado en este repo** (`tests/test_sin_privado.py` y `.gitignore` lo vigilan).
+- **Fechas siempre relativas** (semana N). Nunca fechas de calendario en el sitio: puede haber
+  huelga. Las fechas reales se pasan como argumento a los scripts y se anuncian en Discussions.
+- Material 100 % propio: no enlazar presentaciones de terceros; solo citar libros, artículos y
+  documentación oficial.
+- Si aparece una convención nueva que haya que homogeneizar, preguntar antes.
+
+## 5. Decisiones tomadas (no reabrir sin que el profesor lo pida)
+
+- Sitio en Astro + Slidev (Quarto y Jekyll/Forty descartados por el profesor).
+- Presentaciones **todas propias**, en español, con el tema común.
+- Laboratorios: repo Python + pytest; pruebas públicas en Actions, ocultas en el repo privado.
+  Cada estudiante recibe `labNN-<usuario>` privado en la org del semestre (GitHub Classroom cerró
+  el 2026-08-28). Retroalimentación en un PR «Retroalimentación».
+- Quizzes presenciales: **el mismo para ambos grupos**, PDF imprimible desde un banco privado.
+  La autoevaluación del sitio es un banco público aparte que nunca comparte preguntas.
+- Comunicación **solo por GitHub**: Discussions en `IA-UNISON-2027-1/avisos`; calificaciones en
+  `CALIFICACIONES.md` del repo privado `expediente-<usuario>`.
+- Evaluación (propuesta del reporte, por confirmar con el coprofesor): labs 30 (mejor 80 %, ≥ 60
+  para aprobar), quizzes 15 (mejores 3 de 4), parcial 20, final 30 (sustituye al parcial si es
+  mayor), notas 5. Defensas orales por sorteo: 5 por grupo y laboratorio, factor 0.5–1.
+- Ideas aceptadas: demos interactivas (A*, minimax α-β, iteración de valor, redes bayesianas,
+  resolución), torneo del lab de juegos (juego común de diseño propio, sin peso en la calificación)
+  y script de sorteo de defensas.
+
+## 6. Pendientes de decidir (preguntar en su momento)
+
+- Juego común del torneo (lab 4).
+- Cuándo se publican las soluciones de las hojas de ejercicios.
+- Texto final de la política de IA y pesos, con el coprofesor.
+- Usuario de GitHub y correo de Samuel González; horario y salón de cada grupo.
+- Final en la semana 14 o en el periodo oficial.
+- Fechas de apertura y cierre de cada lab (`laboratorios.ts` tiene una propuesta inicial).

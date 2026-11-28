@@ -1,0 +1,18 @@
+[project]
+name = "ia-curso"
+version = "2027.1.0"
+description = "Entorno de desarrollo del sitio del curso Inteligencia Artificial (LCC-UNISON)"
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3",
+    "pyyaml>=6.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

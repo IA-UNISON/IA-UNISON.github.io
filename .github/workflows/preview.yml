@@ -1,0 +1,45 @@
+name: Vista previa
+
+# Publica la rama de desarrollo en https://ia-unison.github.io/preview/
+# Requiere el secreto PREVIEW_TOKEN (token con permiso de escritura en IA-UNISON/preview).
+
+on:
+  push:
+    branches: [desarrollo-2027]
+  workflow_dispatch:
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: |
+          uv sync --group dev
+          npm ci
+      - name: Construir (base /preview/)
+        env:
+          BASE: /preview/
+          SITIO: https://ia-unison.github.io
+        run: node herramientas/construir.mjs
+      - name: Publicar en IA-UNISON/preview
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          personal_token: ${{ secrets.PREVIEW_TOKEN }}
+          external_repository: IA-UNISON/preview
+          publish_branch: gh-pages
+          publish_dir: ./_construccion
+          force_orphan: true
+          enable_jekyll: false
+          commit_message: "Vista previa de ${{ github.sha }}"

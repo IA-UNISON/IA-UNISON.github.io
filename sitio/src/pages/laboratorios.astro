@@ -1,0 +1,30 @@
+---
+import Pagina from '../layouts/Pagina.astro'
+import { laboratorios } from '../datos/laboratorios'
+import { semanas } from '../datos/curso'
+import { url, github } from '../lib/rutas'
+const semana = (slug: string) => semanas.find(s => s.slug === slug)!
+---
+<Pagina titulo="Laboratorios" antetitulo="Ocho laboratorios · 30 % de la calificación" seccion="laboratorios">
+  <p>Cada laboratorio se entrega en tu repositorio privado, con pruebas automáticas públicas y ocultas. Las semanas son relativas al inicio del semestre; las fechas exactas se anuncian en GitHub Discussions. Ver <a href={url('entregar/')}>Cómo entregar</a>.</p>
+  <table>
+    <thead><tr><th>Lab</th><th>Tema</th><th>Abre</th><th>Cierra</th><th></th></tr></thead>
+    <tbody>
+      {laboratorios.map(l => (
+        <tr>
+          <td>{l.num}</td>
+          <td><a href={url(`semanas/${l.semana}/`)}><strong>{l.titulo}</strong></a><br><span class="tenue">{l.descripcion}</span></td>
+          <td>Semana {l.abre}</td>
+          <td>Fin de la semana {l.cierra}</td>
+          <td>{l.plantilla ? <a href={github(l.plantilla)}>Enunciado</a> : <span class="tenue">En preparación</span>}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="tenue">Ningún laboratorio cierra después de la semana {Math.max(...laboratorios.map(l => l.cierra))}. Cuenta el mejor 80 % y se requiere un promedio de al menos 60 para aprobar el curso.</p>
+</Pagina>
+
+<style>
+  .tenue { color: var(--tenue); font-size: 0.92rem; }
+  td { vertical-align: top; }
+</style>

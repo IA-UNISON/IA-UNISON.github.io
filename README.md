@@ -1,65 +1,45 @@
-# Forty - Jekyll Theme
+# Inteligencia Artificial · LCC · Universidad de Sonora
 
-A Jekyll version of the "Forty" theme by [HTML5 UP](https://html5up.net/).  
+Sitio y material del curso introductorio de Inteligencia Artificial de la Licenciatura en Ciencias de la Computación (Departamento de Matemáticas, Universidad de Sonora).
 
-![Forty Theme](assets/images/forty.jpg "Forty Theme")
+- Sitio publicado: <https://ia-unison.github.io>
+- Vista previa de la rama de desarrollo: <https://ia-unison.github.io/preview/> (por configurar)
+- El sitio Jekyll anterior queda en la etiqueta `legado-2026`.
 
-# How to Use
+## Estructura
 
-For those unfamiliar with how Jekyll works, check out [jekyllrb.com](https://jekyllrb.com/) for all the details, 
-or read up on just the basics of [front matter](https://jekyllrb.com/docs/frontmatter/), [writing posts](https://jekyllrb.com/docs/posts/), 
-and [creating pages](https://jekyllrb.com/docs/pages/).
+| Carpeta | Contenido |
+|---|---|
+| `sitio/` | Sitio en [Astro](https://astro.build). Datos en `src/datos/` (`curso.ts`, `materiales.ts`, `laboratorios.ts`, `bibliografia.ts`), páginas en `src/pages/` |
+| `presentaciones/` | Presentaciones en [Slidev](https://sli.dev): una `sNN-MM-nombre.md` por presentación, con el tema, las plantillas y los componentes comunes. Convenciones en [`NOTACION.md`](presentaciones/NOTACION.md); ejemplo en `s00-00-plantilla.md` |
+| `ejercicios/` | Hojas de ejercicios, una por semana (`sNN.md`) |
+| `autoevaluacion/banco/` | Bancos públicos de autoevaluación, uno por semana (`sNN.yml`) |
+| `herramientas/` | Construcción y revisiones (fórmulas, desborde de láminas, bancos) |
+| `tests/` | Pruebas de consistencia: colores, bancos válidos y **nada privado en este repo** |
 
-- **GitLab**: Simply fork this repository and start editing the `_config.yml` file!  
-- **GitHub**: Fork this reposity and create a branch named `gh-pages`, then start editing the `_config.yml` file! The `.gitlab-ci.yml` file is only needed for GitLab Pages, so feel free to delete this if you are using GitHub instead.
+Lo privado (soluciones, pruebas ocultas, quizzes presenciales, exámenes, calificaciones y scripts de operación) vive en el repositorio privado `IA-UNISON/profesores`. Los laboratorios se publican como repositorios plantilla `IA-UNISON/lab-NN-nombre`.
 
-# Added Features
+## Trabajo local
 
-* **[Formspree.io](https://formspree.io/) contact form integration** - just add your email to the `_config.yml` and it works!
-* Use `_config.yml` to **set whether the homepage tiles should pull pages or posts**, as well as how many to display.
-* Add your **social profiles** easily in `_config.yml`. Only social profiles buttons you enter in `config.yml` show up on the site footer!
-* Set **featured images** in front matter.
+Requisitos: [uv](https://docs.astral.sh/uv/) y Node.js ≥ 24.
 
-# Credits
-
-Original README from HTML5 UP:
-
-```
-Forty by HTML5 UP
-html5up.net | @ajlkn
-Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
-
-
-This is Forty, my latest and greatest addition to HTML5 UP and, per its incredibly
-creative name, my 40th (woohoo)! It's built around a grid of "image tiles" that are
-set up to smoothly transition to secondary landing pages (for which a separate page
-template is provided), and includes a number of neat effects (check out the menu!),
-extra features, and all the usual stuff you'd expect. Hope you dig it!
-
-Demo images* courtesy of Unsplash, a radtastic collection of CC0 (public domain) images
-you can use for pretty much whatever.
-
-(* = not included)
-
-AJ
-aj@lkn.io | @ajlkn
-
-
-Credits:
-
-	Demo Images:
-		Unsplash (unsplash.com)
-
-	Icons:
-		Font Awesome (fortawesome.github.com/Font-Awesome)
-
-	Other:
-		jQuery (jquery.com)
-		html5shiv.js (@afarkas @jdalton @jon_neal @rem)
-		background-size polyfill (github.com/louisremi)
-		Misc. Sass functions (@HugoGiraudel)
-		Respond.js (j.mp/respondjs)
-		Skel (skel.io)
+```bash
+uv sync --group dev && npm install
+npm run sitio                                          # sitio con recarga automática
+npm run presentacion -- s00-00-plantilla.md            # una presentación con recarga automática
+node herramientas/construir.mjs                        # todo junto en _construccion/
+uv run pytest -q                                       # pruebas de consistencia
+node herramientas/revisar_katex.mjs [s04]              # las fórmulas de las presentaciones compilan
+uv run --with playwright python herramientas/revisar_desborde.py [s04]   # ninguna lámina se desborda
 ```
 
-Repository [Jekyll logo](https://github.com/jekyll/brand) icon licensed under a [Creative Commons Attribution 4.0 International License](http://choosealicense.com/licenses/cc-by-4.0/).
+Para agregar material a una semana: crea los archivos (presentación, hoja, banco) y regístralos en `sitio/src/datos/materiales.ts`; marca la semana como `disponible: true` en `curso.ts`.
+
+**Las fechas son siempre relativas** («semana 5»). Las fechas exactas solo se anuncian en GitHub Discussions de la organización del semestre.
+
+## Publicación
+
+- Cada *push* a `main` publica el sitio con `publicar.yml` (*Settings → Pages → Source* = «GitHub Actions»).
+- Los cambios grandes se hacen en la rama `desarrollo-2027`, que se publica en la vista previa con `preview.yml`, y entran a `main` por *pull request* con la aprobación del otro profesor.
+
+Contenido bajo licencia CC BY-SA 4.0; código bajo licencia MIT.
