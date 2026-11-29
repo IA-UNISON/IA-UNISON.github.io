@@ -26,3 +26,7 @@
   **mínimo privilegio**; para acciones puntuales de administración (roles de owner, etc.) se hacen
   desde la web, y nunca se piden permisos amplios al token. Samuel pasa a owner de IA-UNISON-2027-1
   desde la web (lo hace el profesor).
+- 2026-11-28 · Fase 1: en `profesores` se crean el generador de plantillas, el plugin del
+  autocalificador, los scripts de operación y el lab 3 (A*) piloto con pruebas públicas y ocultas.
+  Decisiones del profesor: lab 3 «mezcla» (8-puzzle, mapas con terreno, repartidor), 70 pruebas /
+  30 rúbrica, en Actions solo pasa/falla, prueba real con Samuel + cuentas que cree el profesor.

@@ -54,9 +54,28 @@ Fase 0 · Cimientos
 - Eduardo Acuña (`eduardo-acuna-unison`) sigue como owner de IA-UNISON a propósito: ha impartido
   el curso y puede volver a darlo, así que ver `profesores` es correcto.
 
-Fase 1 · Entregas: generador de plantillas de laboratorio, lab 3 (A*) como piloto y scripts
-`inscribir`, `repartir`, `cerrar`, `recolectar`, `sorteo`, `publicar_calificaciones`, probados con
-cuentas ficticias.
+Fase 1 · Entregas (en curso, 2026-11-28). Hecho en `profesores` (sin commit todavía):
+- `herramientas/`: `plantillas.py` (generador), `calificador.py` (plugin pytest, marcador
+  `puntos(n)`), `inscribir`, `repartir`, `cerrar`, `recolectar`, `sorteo`,
+  `publicar_calificaciones`, `comun.py`. Todos con `--simular`/`--solo`/`--grupo` y confirmación.
+  Flujo documentado en `profesores/README.md`. `uv run pytest` en `profesores`: 16 pruebas, incluida
+  una calificación de punta a punta del lab 3.
+- `laboratorios/lab03-busqueda/`: piloto «mezcla» (decisión del profesor): A* óptimo con
+  heurísticas admisibles no consistentes (reabre estados), 8-puzzle (2 heurísticas), mapas con
+  terreno y diagonales (`h_mapa`; Manhattan no es admisible), y el «repartidor» que el alumno
+  modela (estado libre) con 2 heurísticas. 53 puntos públicos + 34 ocultos; `rubrica.md` (30).
+  Plantilla generada localmente en `version-2027/plantillas/lab03-busqueda` (sin publicar).
+- Calificación por lab: 70 autocalificador + 30 rúbrica, × factor de defensa. En Actions el
+  alumno solo ve pasa/falla de las públicas. «Mejor 80 %» interpretado como mejores 6 de 8
+  (`labs_contar` en `semestre.yml`; confirmar).
+- `cerrar.py` usa la API de actividad del repo (hora del servidor, no la del commit).
+- Al recolectar se arma una copia limpia: plantilla + ocultas + solo los archivos `editables`
+  del alumno (pruebas, pyproject y `problema.py` siempre los originales). Ejecuta código de los
+  alumnos localmente (con tiempo límite).
+Falta: publicar la plantilla (`plantillas.py lab03 --publicar`, crea repo público
+`IA-UNISON/lab03-busqueda`), y la prueba real con Samuel + cuentas de prueba que cree el profesor
+(inscribir → repartir → push → cerrar → recolectar → sorteo → expediente), usando un semestre de
+prueba aparte (`semestres/<prueba>/`) para no ensuciar 2027-1.
 
 Fase 2 · Semanas 1–4 completas antes de iniciar. Fase 3 · el resto, con 2 semanas de ventaja.
 
@@ -97,5 +116,7 @@ Fase 2 · Semanas 1–4 completas antes de iniciar. Fase 3 · el resto, con 2 se
 - Cuándo se publican las soluciones de las hojas de ejercicios.
 - Texto final de la política de IA y pesos, con el coprofesor.
 - Correo de Samuel González; horario y salón de cada grupo.
+- «Mejor 80 %» de labs = mejores 6 de 8 (implementado así; confirmar).
+- Semanas de apertura y cierre de cada lab (`laboratorios.ts`, propuesta mía).
 - Final en la semana 14 o en el periodo oficial.
 - Fechas de apertura y cierre de cada lab (`laboratorios.ts` tiene una propuesta inicial).
