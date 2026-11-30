@@ -30,3 +30,12 @@
   autocalificador, los scripts de operación y el lab 3 (A*) piloto con pruebas públicas y ocultas.
   Decisiones del profesor: lab 3 «mezcla» (8-puzzle, mapas con terreno, repartidor), 70 pruebas /
   30 rúbrica, en Actions solo pasa/falla, prueba real con Samuel + cuentas que cree el profesor.
+
+## 2026-11-29 · Bloque de la semana 4 (Mac)
+
+- Lab 3: `sucesor` (antes `resultado`), `Nodo.d`, `a_lo_ancho`, `a_lo_profundo`, `profundidad_iterativa`;
+  8-puzzle con diccionario de acciones por posición. Plantilla republicada.
+- Bloque completo de la semana 4 como modelo (ver NOTAS §3, fase 2). Presentaciones escritas con
+  ayuda de dos subagentes en paralelo y revisadas (KaTeX, construcción, desborde, capturas).
+- Pendiente: revisión de Samuel por PR; decidir si el quiz 2 incluye la semana 3; taller
+  «Python para búsqueda» (heapq, frozenset) para la sesión 3; revisar que el lab 1 enseñe el flujo de entrega.

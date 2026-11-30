@@ -1,0 +1,172 @@
+titulo: "Semana 4 · Búsqueda"
+semana: 4
+preguntas:
+  - id: s04-p01
+    tipo: opcion
+    enunciado: |
+      Para formular un problema de búsqueda necesitas el estado inicial, las acciones, el modelo de
+      transición (sucesor), el costo de cada paso y la prueba de meta. ¿Qué de lo siguiente **no**
+      es parte de la formulación?
+    opciones:
+      - texto: La heurística.
+        correcta: true
+        retro: La heurística es información extra que usan algunos algoritmos (voraz, A*); el problema está bien definido sin ella.
+      - texto: El costo de cada acción.
+        retro: Sin costos no sabríamos qué solución es mejor.
+      - texto: La prueba de meta.
+        retro: Sin ella no sabríamos cuándo parar.
+      - texto: El estado inicial.
+        retro: Toda búsqueda empieza en algún lado.
+    explicacion: |
+      La formulación define el problema; la heurística es una ayuda para resolverlo más rápido.
+
+  - id: s04-p02
+    tipo: numerica
+    enunciado: |
+      En el 8-puzzle, desde un estado dado solo se puede llegar a la mitad de las $9!$
+      permutaciones del tablero. ¿Cuántos estados son alcanzables?
+    respuesta: 181440
+    tolerancia: 0
+    explicacion: |
+      $9! / 2 = 362\,880 / 2 = 181\,440$. Pocos para una computadora; en el 15-puzzle son
+      $16!/2 \approx 10^{13}$.
+
+  - id: s04-p03
+    tipo: opcion
+    enunciado: |
+      En el mapa de Sonora, de Hermosillo a San Luis Río Colorado, la búsqueda a lo ancho regresa
+      un camino de 665 km por Puerto Peñasco, aunque hay uno de 625 km por Sonoyta. ¿Por qué?
+    opciones:
+      - texto: A lo ancho minimiza el número de tramos, no los kilómetros, y los dos caminos tienen 4 tramos.
+        correcta: true
+        retro: Exacto. Devuelve el primer camino con el menor número de pasos que encuentra.
+      - texto: Porque a lo ancho no es completa.
+        retro: Sí es completa en grafos finitos; el problema es la optimalidad, no la completitud.
+      - texto: Porque se equivocó al romper empates en la frontera.
+        retro: Con otra regla de desempate podría salir el otro camino, pero nada garantiza que sea el más corto.
+    explicacion: |
+      A lo ancho es óptima solo cuando todas las acciones cuestan lo mismo. Con costos distintos se
+      usa costo uniforme.
+
+  - id: s04-p04
+    tipo: multiple
+    enunciado: |
+      En un grafo finito con costos positivos, ¿cuáles de estos algoritmos son **completos**
+      (si hay solución, la encuentran)?
+    opciones:
+      - texto: Búsqueda a lo ancho.
+        correcta: true
+      - texto: Búsqueda de costo uniforme.
+        correcta: true
+      - texto: Búsqueda con profundidad iterativa.
+        correcta: true
+      - texto: Búsqueda a lo profundo que no revisa estados repetidos (ni siquiera en el camino actual).
+        retro: Puede quedarse dando vueltas en un ciclo para siempre.
+    explicacion: |
+      Sin revisar repetidos, a lo profundo puede entrar en un ciclo $A \to B \to A \to \dots$ y no
+      salir nunca.
+
+  - id: s04-p05
+    tipo: opcion
+    enunciado: |
+      En la búsqueda de costo uniforme la prueba de meta se hace al **sacar** un nodo de la frontera,
+      no al generarlo. ¿Por qué?
+    opciones:
+      - texto: Porque el primer camino que llega a la meta no tiene por qué ser el más barato; al sacarla ya no puede aparecer uno mejor.
+        correcta: true
+      - texto: Porque es más rápido.
+        retro: Al contrario, se expanden algunos nodos de más.
+      - texto: Da lo mismo; es una convención.
+        retro: No da lo mismo. Si pruebas al generar, puedes regresar un camino más caro.
+    explicacion: |
+      Al sacar un nodo con costo $g$ de una cola de prioridad, todo lo que queda en la frontera cuesta
+      al menos $g$; ningún camino que falte descubrir puede ser más barato.
+
+  - id: s04-p06
+    tipo: numerica
+    enunciado: |
+      Con factor de ramificación $b = 2$ y la meta a profundidad $d = 3$, ¿cuántos nodos genera la
+      búsqueda con profundidad iterativa en total (sin contar la raíz)? Recuerda que el nivel $k$ se
+      genera de nuevo en cada iteración con límite $\ge k$.
+    respuesta: 22
+    tolerancia: 0
+    explicacion: |
+      $3 \cdot 2 + 2 \cdot 4 + 1 \cdot 8 = 22$, contra $2 + 4 + 8 = 14$ de la búsqueda a lo ancho.
+      Con $b$ grande la diferencia relativa es pequeña.
+
+  - id: s04-p07
+    tipo: vf
+    enunciado: A* con la heurística $h(n) = 0$ para todo $n$ se comporta igual que la búsqueda de costo uniforme.
+    respuesta: true
+    explicacion: |
+      Con $h = 0$, $f(n) = g(n)$: la frontera se ordena por costo acumulado.
+
+  - id: s04-p08
+    tipo: numerica
+    enunciado: |
+      Buscas de Hermosillo a San Luis Río Colorado con A* y la distancia en línea recta como
+      heurística. En la frontera está Caborca, a la que llegaste por 275 km de carretera; su
+      distancia en línea recta a San Luis es 314 km. ¿Cuánto vale $f$ para ese nodo?
+    respuesta: 589
+    tolerancia: 0
+    explicacion: |
+      $f = g + h = 275 + 314 = 589$.
+
+  - id: s04-p09
+    tipo: opcion
+    enunciado: |
+      $h_1$ y $h_2$ son admisibles y $h_2(n) \ge h_1(n)$ para todo $n$. ¿Qué puedes asegurar de A*?
+    opciones:
+      - texto: Con $h_2$ no expande más nodos que con $h_1$ (salvo empates).
+        correcta: true
+        retro: Se dice que $h_2$ domina a $h_1$.
+      - texto: Con $h_2$ encuentra una solución más barata.
+        retro: "Con las dos encuentra una solución óptima: el costo es el mismo."
+      - texto: Con $h_2$ siempre tarda menos tiempo.
+        retro: No necesariamente; si $h_2$ es muy cara de calcular, el tiempo total puede ser mayor.
+    explicacion: |
+      Una heurística más grande (sin dejar de ser admisible) está más cerca del costo real y poda más.
+
+  - id: s04-p10
+    tipo: multiple
+    enunciado: |
+      En el 8-puzzle, sean $h_1$ el número de piezas fuera de lugar y $h_2$ la suma de distancias
+      Manhattan de cada pieza a su lugar. ¿Cuáles de estas heurísticas son admisibles?
+    opciones:
+      - texto: $h_1$
+        correcta: true
+      - texto: $h_2$
+        correcta: true
+      - texto: $\max(h_1, h_2)$
+        correcta: true
+        retro: El máximo de admisibles es admisible.
+      - texto: $h_1 + h_2$
+        retro: "Puede sobreestimar: una pieza a un paso de su lugar cuenta 2 y basta un movimiento."
+    explicacion: |
+      $h_1$ y $h_2$ son costos exactos de versiones relajadas del problema, así que no sobreestiman.
+
+  - id: s04-p11
+    tipo: vf
+    enunciado: |
+      Si la heurística es admisible, una versión de A* que nunca vuelve a meter a la frontera un
+      estado que ya expandió siempre encuentra la solución óptima.
+    respuesta: false
+    explicacion: |
+      Eso solo está garantizado si la heurística es **consistente**. Con una admisible pero no
+      consistente, un estado puede expandirse primero por un camino caro y después aparecer uno más
+      barato; si no lo vuelves a abrir, pierdes la solución óptima. (Piensa en esto antes del
+      laboratorio 3.)
+
+  - id: s04-p12
+    tipo: opcion
+    enunciado: |
+      En A* ponderado se usa $f(n) = g(n) + w\,h(n)$ con $w > 1$. ¿Qué se gana y qué se pierde?
+    opciones:
+      - texto: Suele expandir menos nodos, pero la solución puede no ser óptima.
+        correcta: true
+      - texto: Siempre encuentra la solución óptima y más rápido.
+        retro: Con $w > 1$ la heurística efectiva ya no es admisible en general.
+      - texto: Usa menos memoria que la búsqueda a lo profundo.
+        retro: Sigue guardando la frontera y los alcanzados, como A*.
+    explicacion: |
+      Es un compromiso: con $h$ consistente, el costo encontrado es a lo más $w$ veces el óptimo.

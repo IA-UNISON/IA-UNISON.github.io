@@ -56,7 +56,7 @@ export const semanas: Semana[] = [
     num: 4, slug: '04-busqueda', titulo: 'Búsqueda',
     resumen: 'Resolver problemas como búsqueda en un espacio de estados, con y sin información del objetivo.',
     temas: ['Formulación de problemas', 'Búsqueda no informada', 'A*', 'Heurísticas admisibles y consistentes'],
-    actividades: ['Lab 3 · A*'], disponible: false,
+    actividades: ['Lab 3 · A*'], disponible: true,
   },
   {
     num: 5, slug: '05-juegos', titulo: 'Juegos y búsqueda con adversario',

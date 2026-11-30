@@ -25,9 +25,11 @@ export default defineKatexSetup(() => ({
     '\\ind': '\\mathbb{1}\\!\\left[#1\\right]',
     '\\norm': '\\left\\lVert #1 \\right\\rVert',
     // Inteligencia Artificial (notación de Russell y Norvig, en español)
-    '\\Acciones': '\\textsc{Acciones}',
-    '\\Resultado': '\\textsc{Resultado}',
-    '\\Padres': '\\textsc{Padres}',
+    // KaTeX no tiene \\textsc: las versalitas se imitan con mayúsculas en \\footnotesize.
+    '\\Acciones': '\\textrm{A{\\footnotesize CCIONES}}',
+    '\\Sucesor': '\\textrm{S{\\footnotesize UCESOR}}',
+    '\\EsMeta': '\\textrm{E{\\footnotesize S}M{\\footnotesize ETA}}',
+    '\\Padres': '\\textrm{P{\\footnotesize ADRES}}',
     '\\KB': '\\mathit{KB}',
   },
 }))

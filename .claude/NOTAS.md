@@ -77,7 +77,17 @@ Falta: publicar la plantilla (`plantillas.py lab03 --publicar`, crea repo públi
 (inscribir → repartir → push → cerrar → recolectar → sorteo → expediente), usando un semestre de
 prueba aparte (`semestres/<prueba>/`) para no ensuciar 2027-1.
 
-Fase 2 · Semanas 1–4 completas antes de iniciar. Fase 3 · el resto, con 2 semanas de ventaja.
+Fase 2 · Semanas 1–4 completas antes de iniciar (en curso).
+- 2026-11-29: **bloque de referencia de la semana 4 (Búsqueda)**, el modelo para los demás:
+  presentaciones `s04-01-resolver-buscando` (49 láminas) y `s04-02-a-estrella` (46), demo
+  `/demos/busqueda/`, hoja `ejercicios/s04.md`, autoevaluación `s04.yml` (12), `materiales.ts`.
+  Ejemplo común: mapa de carreteras de Sonora (`presentaciones/components/sonora.ts`, esquema
+  dibujado a mano; `busqueda.ts` genera todas las trazas con la semántica del lab 3). En
+  `profesores`: quiz 2 (`quizzes/`, generador `herramientas/quizzes.py` → enunciado, clave y rúbrica en
+  PDF), soluciones de la hoja y la guía de bloques (`profesores/bloques/README.md` y
+  `s04-busqueda.md`: piezas, definición de «terminado», mapa lab ↔ teoría y brechas).
+- KaTeX 0.18 no tiene `\textsc`: las macros `\Acciones`, `\Sucesor`, `\EsMeta`, `\Padres` imitan versalitas.
+Fase 3 · el resto, con 2 semanas de ventaja.
 
 ## 4. Acuerdos de operación
 

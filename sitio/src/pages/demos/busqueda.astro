@@ -1,0 +1,246 @@
+---
+// Demo de búsqueda paso a paso en el mapa de Sonora. Es la misma demo que el componente
+// presentaciones/components/BusquedaPasos.vue, pero sin Vue: el dibujo y la interfaz están en el
+// <script> de abajo y el motor es presentaciones/components/busqueda.ts.
+import Base from '../../layouts/Base.astro'
+import { url, presentacion } from '../../lib/rutas'
+---
+<Base titulo="Búsqueda paso a paso" descripcion="Demo interactiva: a lo ancho, a lo profundo, costo uniforme, voraz y A* en el mapa de carreteras de Sonora.">
+  <header class="cabecera">
+    <div class="contenedor">
+      <nav class="migas"><a href={url('')}>Inicio</a> / <a href={url('semanas/04-busqueda/')}>Semana 4</a> / Búsqueda paso a paso</nav>
+      <div class="antetitulo">Demo · Semana 4</div>
+      <h1>Búsqueda paso a paso</h1>
+      <p class="cabecera__sub">Escoge un algoritmo, un origen y una meta en el mapa de carreteras de Sonora, y avanza la búsqueda un paso a la vez. La heurística es la distancia en línea recta a la meta.</p>
+    </div>
+  </header>
+
+  <div class="contenedor">
+    <div class="demo" data-demo>
+      <div class="demo__controles">
+        <label>Algoritmo <select data-alg></select></label>
+        <label>Origen <select data-origen></select></label>
+        <label>Meta <select data-meta></select></label>
+        <label class="demo__casilla"><input type="checkbox" data-h> Mostrar h</label>
+      </div>
+      <div class="demo__cuerpo">
+        <div class="demo__mapa" data-mapa></div>
+        <div class="demo__lado">
+          <div class="demo__botones">
+            <button type="button" data-ir="inicio" title="Inicio" aria-label="Inicio">⏮</button>
+            <button type="button" data-ir="atras" title="Atrás" aria-label="Atrás">◀</button>
+            <span class="demo__cuenta" data-cuenta>Paso 0</span>
+            <button type="button" data-ir="adelante" title="Adelante" aria-label="Adelante">▶</button>
+            <button type="button" data-ir="final" title="Final" aria-label="Final">⏭</button>
+          </div>
+          <p class="demo__mensaje" data-mensaje aria-live="polite"></p>
+          <div class="demo__titulo">Frontera <span data-orden></span></div>
+          <div class="tabla-scroll">
+            <table class="demo__tabla">
+              <thead><tr><th>Estado</th><th class="var" data-col="g">g</th><th class="var" data-col="h">h</th><th class="var" data-col="f">f</th></tr></thead>
+              <tbody data-frontera></tbody>
+            </table>
+          </div>
+          <div class="demo__pie" data-pie></div>
+          <div class="demo__leyenda">
+            <span><i class="l-exp"></i>expandido</span><span><i class="l-fro"></i>frontera</span>
+            <span><i class="l-act"></i>actual</span><span><i class="l-cam"></i>camino</span><span><i class="l-meta"></i>meta</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="prosa explicacion">
+      <h2>Qué estás viendo</h2>
+      <ul>
+        <li><strong>Frontera:</strong> los nodos generados que todavía no se expanden, en el orden en que saldrían. El renglón resaltado es el siguiente en salir.</li>
+        <li><strong>g</strong> es el costo en kilómetros del camino desde el origen, <strong>h</strong> la distancia en línea recta a la meta y <strong>f</strong> el valor con el que se ordena la frontera: <em>f</em> = <em>g</em> en costo uniforme, <em>f</em> = <em>h</em> en la búsqueda voraz y <em>f</em> = <em>g</em> + <em>h</em> en A*.</li>
+        <li><strong>A lo ancho</strong> usa una cola y prueba la meta al generar; <strong>a lo profundo</strong>, una pila. Los otros tres prueban la meta al sacar el nodo de la frontera.</li>
+        <li>Los vecinos se generan en orden alfabético y los empates se rompen a favor del nodo que entró primero a la frontera.</li>
+      </ul>
+      <h2>Para probar</h2>
+      <ul>
+        <li>De Hermosillo a San Luis R. C., compara el camino y los nodos expandidos de la búsqueda voraz, costo uniforme y A*.</li>
+        <li>De Agua Prieta a Guaymas con A*: ¿en qué paso aparece un camino más barato a Hermosillo?</li>
+        <li>Busca un origen y una meta donde a lo profundo encuentre un camino mucho más caro que el óptimo.</li>
+      </ul>
+      <p>Esta demo acompaña la presentación <a href={presentacion('s04-02-a-estrella')}>Búsqueda informada: A* y heurísticas</a>.</p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { camino, nombresAlgoritmos, trazar, type Algoritmo, type Paso } from '../../../../presentaciones/components/busqueda.ts'
+  import { carreteras, ciudades, esquema, lineaRecta, posicion, vecinos } from '../../../../presentaciones/components/sonora.ts'
+
+  const raiz = document.querySelector<HTMLElement>('[data-demo]')!
+  const $ = <T extends Element>(s: string) => raiz.querySelector<T>(s)!
+  const selAlg = $<HTMLSelectElement>('[data-alg]'), selOrigen = $<HTMLSelectElement>('[data-origen]'), selMeta = $<HTMLSelectElement>('[data-meta]')
+  const casillaH = $<HTMLInputElement>('[data-h]')
+  const nombres = Object.keys(ciudades).sort((a, b) => a.localeCompare(b, 'es'))
+  const opcion = (v: string, t: string) => { const o = document.createElement('option'); o.value = v; o.textContent = t; return o }
+  for (const [k, t] of Object.entries(nombresAlgoritmos)) selAlg.append(opcion(k, t))
+  for (const c of nombres) { selOrigen.append(opcion(c, c)); selMeta.append(opcion(c, c)) }
+  selAlg.value = 'a_estrella'; selOrigen.value = 'Hermosillo'; selMeta.value = 'San Luis R. C.'
+
+  // ---- Dibujo del mapa (misma geometría y colocación de etiquetas que MapaSonora.vue) ----
+  const SVG = 'http://www.w3.org/2000/svg'
+  const ANCHO = 620, M = 30, IZQ = 120, DER = 110, escala = ANCHO - IZQ - DER
+  const xy = (c: string) => { const p = posicion(c); return { x: IZQ + p.x * escala, y: M + 14 + p.y * escala } }
+  const ALTO = Math.max(...Object.keys(ciudades).map(c => xy(c).y)) + M + 30
+  const etq = (c: string) => {
+    const { x, y } = xy(c), lado = esquema[c].lado
+    if (lado === 'izq') return { x: x - 11, y: y + 5, anchor: 'end' }
+    if (lado === 'der') return { x: x + 11, y: y + 5, anchor: 'start' }
+    if (lado === 'arriba') return { x, y: y - 13, anchor: 'middle' }
+    return { x, y: y + 24, anchor: 'middle' }
+  }
+  const el = (tag: string, attrs: Record<string, string | number>, texto?: string) => {
+    const e = document.createElementNS(SVG, tag)
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, String(v))
+    if (texto !== undefined) e.textContent = texto
+    return e
+  }
+  const svg = el('svg', { viewBox: `0 0 ${ANCHO} ${ALTO}`, class: 'mapa-sonora', role: 'img', 'aria-label': 'Mapa de carreteras de Sonora' })
+  const tramos = new Map<string, SVGElement>()
+  for (const [a, b, d] of carreteras) {
+    const p = xy(a), q = xy(b)
+    const l = el('line', { x1: p.x, y1: p.y, x2: q.x, y2: q.y, class: 'tramo' })
+    tramos.set(a + '|' + b, l); svg.append(l)
+    svg.append(el('text', { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 - 4, 'text-anchor': 'middle', class: 'km' }, String(d)))
+  }
+  const grupos = new Map<string, { g: SVGElement; nombre: SVGElement; h: SVGElement }>()
+  for (const c of Object.keys(ciudades)) {
+    const p = xy(c), e = etq(c)
+    const g = el('g', { class: 'ciudad' })
+    g.append(el('circle', { cx: p.x, cy: p.y, r: 7 }))
+    const nombre = el('text', { x: e.x, y: e.y, 'text-anchor': e.anchor, class: 'nombre' }, c)
+    const h = el('text', { x: e.x, y: e.y, 'text-anchor': e.anchor, class: 'hval' })
+    g.append(nombre, h); svg.append(g)
+    grupos.set(c, { g, nombre, h })
+  }
+  $('[data-mapa]').append(svg)
+
+  function dibujarMapa(P: Paso, origen: string, meta: string, conH: boolean) {
+    const ruta = camino(P.meta ?? P.actual)
+    for (const [k, l] of tramos) {
+      const [a, b] = k.split('|'), i = ruta.indexOf(a), j = ruta.indexOf(b)
+      l.classList.toggle('tramo--camino', i >= 0 && j >= 0 && Math.abs(i - j) === 1)
+    }
+    const fr = new Set(P.frontera.map(n => n.estado)), ex = new Set(P.expandidos)
+    for (const [c, { g, nombre, h }] of grupos) {
+      g.classList.toggle('expandido', ex.has(c))
+      g.classList.toggle('frontera', fr.has(c))
+      g.classList.toggle('actual', P.actual?.estado === c)
+      g.classList.toggle('meta', c === meta)
+      g.classList.toggle('inicio', c === origen)
+      const e = etq(c), arriba = esquema[c].lado === 'arriba'
+      nombre.setAttribute('y', String(conH && arriba ? e.y - 16 : e.y))
+      const lado = esquema[c].lado
+      h.setAttribute('y', String(arriba ? e.y : lado === 'abajo' ? e.y + 17 : e.y - 16))
+      h.textContent = conH ? `h = ${lineaRecta(c, meta)}` : ''
+    }
+  }
+
+  // ---- Estado de la demo ----
+  let pasos: Paso[] = [], i = 0
+  const recalcular = () => {
+    const meta = selMeta.value
+    pasos = trazar(selAlg.value as Algoritmo, { vecinos: s => vecinos[s], h: s => lineaRecta(s, meta) }, selOrigen.value, s => s === meta)
+    i = 0; mostrar()
+  }
+  const celda = (t: string | number) => { const td = document.createElement('td'); td.textContent = String(t); return td }
+
+  function mostrar() {
+    const P = pasos[i], ultimo = pasos.length - 1, alg = selAlg.value as Algoritmo
+    const prioridad = ['costo_uniforme', 'voraz', 'a_estrella'].includes(alg)
+    const clave = ({ costo_uniforme: 'g', voraz: 'h', a_estrella: 'f' } as Record<string, string>)[alg] ?? ''
+    dibujarMapa(P, selOrigen.value, selMeta.value, casillaH.checked)
+    $('[data-cuenta]').innerHTML = `Paso <b>${i}</b> de ${ultimo}`
+    const msj = $('[data-mensaje]'); msj.textContent = P.mensaje; msj.classList.toggle('demo__mensaje--meta', !!P.meta)
+    $('[data-orden]').textContent = alg === 'a_lo_ancho' ? '(cola: sale primero el de arriba)'
+      : alg === 'a_lo_profundo' ? '(pila: sale primero el de arriba)' : `(ordenada por ${clave})`
+    raiz.querySelectorAll<HTMLElement>('[data-col]').forEach(th => {
+      const c = th.dataset.col!
+      th.classList.toggle('clave', c === clave)
+      th.hidden = c === 'f' && !prioridad
+    })
+    const cuerpo = $('[data-frontera]'); cuerpo.replaceChildren()
+    for (const [k, n] of P.frontera.entries()) {
+      const tr = document.createElement('tr'); if (k === 0) tr.className = 'primero'
+      tr.append(celda(n.estado), celda(n.g), celda(n.h)); if (prioridad) tr.append(celda(n.f))
+      cuerpo.append(tr)
+    }
+    if (!P.frontera.length) { const tr = document.createElement('tr'); const td = celda('vacía'); td.colSpan = 4; td.className = 'vacia'; tr.append(td); cuerpo.append(tr) }
+    $('[data-pie]').innerHTML = `<span>Expandidos: <b>${P.expandidos.length}</b></span>` + (P.meta ? `<span>Costo del camino: <b>${P.meta.g} km</b></span>` : '')
+    raiz.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach(b => {
+      b.disabled = (b.dataset.ir === 'inicio' || b.dataset.ir === 'atras') ? i === 0 : i === ultimo
+    })
+  }
+
+  raiz.querySelectorAll<HTMLButtonElement>('[data-ir]').forEach(b => b.addEventListener('click', () => {
+    const ultimo = pasos.length - 1
+    i = ({ inicio: 0, atras: Math.max(0, i - 1), adelante: Math.min(ultimo, i + 1), final: ultimo } as Record<string, number>)[b.dataset.ir!]
+    mostrar()
+  }))
+  for (const s of [selAlg, selOrigen, selMeta]) s.addEventListener('change', recalcular)
+  casillaH.addEventListener('change', mostrar)
+  recalcular()
+</script>
+
+<style>
+  .cabecera { background: var(--tinte-azul); border-bottom: 1px solid var(--linea); padding: 28px 0 44px; margin-bottom: 40px; }
+  .migas { font-size: 0.85rem; color: var(--suave); margin-bottom: 28px; }
+  .migas a { color: var(--tenue); text-decoration: none; }
+  .cabecera h1 { margin-top: 10px; }
+  .cabecera__sub { font-size: 1.15rem; color: var(--tenue); margin: 12px 0 0; max-width: 720px; }
+
+  .demo__controles { display: flex; gap: 18px; flex-wrap: wrap; align-items: flex-end; margin-bottom: 18px; }
+  .demo__controles label { display: flex; flex-direction: column; gap: 4px; font: 600 0.72rem var(--f-titulo); letter-spacing: .06em; text-transform: uppercase; color: var(--tenue); }
+  .demo__controles select { font: 1rem var(--f-texto); padding: 6px 8px; border: 1px solid var(--linea); border-radius: 8px; color: var(--tinta); background: #fff; min-width: 170px; }
+  .demo__controles .demo__casilla { flex-direction: row; align-items: center; gap: 8px; padding-bottom: 8px; }
+  .demo__cuerpo { display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 1fr); gap: 32px; align-items: start; }
+  @media (max-width: 900px) { .demo__cuerpo { grid-template-columns: minmax(0, 1fr); } }
+  .demo__lado { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .demo__botones { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .demo__botones button { width: 46px; height: 40px; border-radius: 8px; border: 1.5px solid var(--azul); background: #fff; color: var(--azul); font-size: 1rem; cursor: pointer; }
+  .demo__botones button:hover:not(:disabled) { background: var(--tinte-azul); }
+  .demo__botones button:disabled { opacity: .35; cursor: default; }
+  .demo__cuenta { color: var(--tenue); min-width: 120px; text-align: center; }
+  .demo__cuenta :global(b) { color: var(--azul); }
+  .demo__mensaje { margin: 0; min-height: 3.2em; background: var(--fondo-alt); border-left: 3px solid var(--azul-claro); padding: 8px 14px; }
+  .demo__mensaje--meta { border-left-color: var(--verde); background: var(--tinte-verde); }
+  .demo__titulo { font: 650 0.8rem var(--f-titulo); letter-spacing: .08em; text-transform: uppercase; color: var(--marino); }
+  .demo__titulo span { font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--tenue); }
+  .demo__tabla { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  .demo__tabla th { font: 600 0.72rem var(--f-titulo); letter-spacing: .08em; text-transform: uppercase; color: var(--tenue); text-align: left; padding: 0 12px 6px 0; border-bottom: 2px solid var(--marino); }
+  .demo__tabla th.var { text-transform: none; font: italic 600 1rem var(--f-texto); letter-spacing: 0; }
+  .demo__tabla th.clave { color: var(--azul); }
+  .demo__tabla :global(td) { padding: 4px 12px 4px 0; border-bottom: 1px solid var(--linea); }
+  .demo__tabla :global(tr.primero td) { background: var(--tinte-dorado); font-weight: 650; }
+  .demo__tabla :global(td.vacia) { color: var(--suave); font-style: italic; }
+  .demo__pie { display: flex; gap: 22px; flex-wrap: wrap; color: var(--tenue); }
+  .demo__pie :global(b) { color: var(--marino); }
+  .demo__leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.85rem; color: var(--tenue); }
+  .demo__leyenda i { display: inline-block; width: 13px; height: 13px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; border: 2px solid; }
+  .l-exp { background: var(--azul-claro); border-color: var(--azul); }
+  .l-fro { background: var(--tinte-dorado); border-color: var(--dorado-osc); }
+  .l-act { background: var(--dorado); border-color: var(--dorado-osc); }
+  .demo__leyenda .l-cam { background: var(--dorado); border-radius: 2px; height: 6px; width: 18px; vertical-align: 3px; border: 0; }
+  .l-meta { background: #fff; border-color: var(--rojo); }
+  .explicacion { margin-top: 48px; }
+
+  /* Mapa (mismos estilos que MapaSonora.vue) */
+  .demo__mapa :global(.mapa-sonora) { display: block; width: 100%; height: auto; font-family: var(--f-texto); }
+  .demo__mapa :global(.tramo) { stroke: var(--linea); stroke-width: 3; }
+  .demo__mapa :global(.tramo--camino) { stroke: var(--dorado); stroke-width: 7; }
+  .demo__mapa :global(.km) { font-size: 13px; fill: var(--suave); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+  .demo__mapa :global(.ciudad circle) { fill: #fff; stroke: var(--azul-claro); stroke-width: 2.5; }
+  .demo__mapa :global(.nombre) { font-size: 15px; fill: var(--tinta); paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+  .demo__mapa :global(.hval) { font-size: 13px; fill: var(--azul-medio); font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+  .demo__mapa :global(.frontera circle) { fill: var(--tinte-dorado); stroke: var(--dorado-osc); stroke-width: 3; }
+  .demo__mapa :global(.expandido circle) { fill: var(--azul-claro); stroke: var(--azul); }
+  .demo__mapa :global(.actual circle) { fill: var(--dorado); stroke: var(--dorado-osc); r: 10; }
+  .demo__mapa :global(.inicio .nombre), .demo__mapa :global(.meta .nombre) { font-weight: 700; }
+  .demo__mapa :global(.meta circle) { stroke: var(--rojo); stroke-width: 3.5; }
+</style>
