@@ -700,14 +700,15 @@ Estrategias no informadas: no saben nada de dónde queda la meta.
 
 # Una receta, tres fronteras
 
-<table style="margin-top: 6px">
-<thead><tr><th>Frontera</th><th>Sale primero</th><th>Algoritmo</th><th>En Python</th></tr></thead>
-<tbody>
-<tr><td>Cola FIFO</td><td>el nodo <b>más antiguo</b></td><td>búsqueda a lo ancho</td><td><code>deque</code> + <code>popleft()</code></td></tr>
-<tr><td>Pila LIFO</td><td>el nodo <b>más nuevo</b></td><td>búsqueda a lo profundo</td><td><code>list</code> + <code>pop()</code></td></tr>
-<tr><td>Cola de prioridad</td><td>el de <b>menor</b> $g(n)$</td><td>búsqueda de costo uniforme</td><td><code>heapq</code></td></tr>
-</tbody>
-</table>
+<div style="margin-top: 6px">
+
+| Frontera | Sale primero | Algoritmo | En Python |
+|---|---|---|---|
+| Cola FIFO | el nodo **más antiguo** | búsqueda a lo ancho | `deque` + `popleft()` |
+| Pila LIFO | el nodo **más nuevo** | búsqueda a lo profundo | `list` + `pop()` |
+| Cola de prioridad | el de **menor** $g(n)$ | búsqueda de costo uniforme | `heapq` |
+
+</div>
 
 <div v-click class="lema" style="margin-top: 36px">
 
@@ -715,7 +716,11 @@ Cambiar la estructura de datos de la frontera es cambiar de <em>algoritmo</em>.
 
 </div>
 
-<p v-click class="pequeno tenue" style="margin-top: 18px">Son <b>no informadas</b>: solo usan el problema ($\Acciones$, $\Sucesor$, costos y $\EsMeta$). Ninguna sabe si un estado está «cerca» o «lejos» de la meta.</p>
+<div v-click class="pequeno tenue" style="margin-top: 18px">
+
+Son **no informadas**: solo usan el problema ($\Acciones$, $\Sucesor$, costos y $\EsMeta$). Ninguna sabe si un estado está «cerca» o «lejos» de la meta.
+
+</div>
 
 ---
 
@@ -970,7 +975,11 @@ $$
 O(b\,m) \text{ nodos}
 $$
 
-<p class="pequeno">$b$: factor de ramificación (número máximo de hijos de un nodo); $m$: profundidad máxima del árbol.</p>
+<div class="pequeno">
+
+$b$: factor de ramificación (número máximo de hijos de un nodo); $m$: profundidad máxima del árbol.
+
+</div>
 
 </div>
 <div v-click>
@@ -1026,23 +1035,24 @@ def profundidad_iterativa(problema, limite_max=100):
             return Resultado(r.nodo, expandidos)
 ```
 
-<p class="pequeno" style="margin-top: 14px">Profundidad limitada con $\ell = 0, 1, 2, \dots$ hasta encontrar la meta. Encuentra la solución más somera, como a lo ancho, con la memoria de a lo profundo.</p>
+<div class="pequeno" style="margin-top: 14px">
+
+Profundidad limitada con $\ell = 0, 1, 2, \dots$ hasta encontrar la meta. Encuentra la solución más somera, como a lo ancho, con la memoria de a lo profundo.
+
+</div>
 
 </div>
 <div v-click>
 
 ### Hermosillo → San Luis R. C.
 
-<table>
-<thead><tr><th>Límite $\ell$</th><th>Expandidos</th><th>Resultado</th></tr></thead>
-<tbody>
-<tr><td>0</td><td>0</td><td>se cortó</td></tr>
-<tr><td>1</td><td>1</td><td>se cortó</td></tr>
-<tr><td>2</td><td>6</td><td>se cortó</td></tr>
-<tr><td>3</td><td>10</td><td>se cortó</td></tr>
-<tr><td>4</td><td>10</td><td>625 km</td></tr>
-</tbody>
-</table>
+| Límite $\ell$ | Expandidos | Resultado |
+|---|---|---|
+| 0 | 0 | se cortó |
+| 1 | 1 | se cortó |
+| 2 | 6 | se cortó |
+| 3 | 10 | se cortó |
+| 4 | 10 | 625 km |
 
 <p class="pequeno tenue">27 expansiones en total.</p>
 
@@ -1126,23 +1136,28 @@ En el mapa: b = 5 (Hermosillo, Cananea y otras tienen 3 o 5 vecinos; el máximo 
 
 # La explosión exponencial
 
-<p class="tenue" style="margin-bottom: 14px">A lo ancho con $b = 10$, un millón de nodos por segundo y 1 KB por nodo. Nodos hasta la profundidad $d$: $1 + b + b^2 + \dots + b^d$.</p>
+<div class="tenue" style="margin-bottom: 14px">
 
-<table class="compacta">
-<thead><tr><th>Profundidad $d$</th><th>Nodos</th><th>Tiempo</th><th>Memoria</th></tr></thead>
-<tbody>
-<tr><td>4</td><td>11,111</td><td>11 milisegundos</td><td>11 MB</td></tr>
-<tr><td>6</td><td>$1.1 \times 10^{6}$</td><td>1.1 segundos</td><td>1.1 GB</td></tr>
-<tr><td>8</td><td>$1.1 \times 10^{8}$</td><td>2 minutos</td><td>111 GB</td></tr>
-<tr><td>10</td><td>$1.1 \times 10^{10}$</td><td>3 horas</td><td>11 TB</td></tr>
-<tr><td>12</td><td>$1.1 \times 10^{12}$</td><td>13 días</td><td>1.1 PB</td></tr>
-<tr><td>14</td><td>$1.1 \times 10^{14}$</td><td>3.5 años</td><td>111 PB</td></tr>
-<tr><td>16</td><td>$1.1 \times 10^{16}$</td><td>350 años</td><td>11 EB</td></tr>
-</tbody>
-</table>
+A lo ancho con $b = 10$, un millón de nodos por segundo y 1 KB por nodo. Nodos hasta la profundidad $d$: $1 + b + b^2 + \dots + b^d$.
+
+</div>
+
+<div class="compacta">
+
+| Profundidad $d$ | Nodos | Tiempo | Memoria |
+|---|---|---|---|
+| 4 | 11,111 | 11 milisegundos | 11 MB |
+| 6 | $1.1 \times 10^{6}$ | 1.1 segundos | 1.1 GB |
+| 8 | $1.1 \times 10^{8}$ | 2 minutos | 111 GB |
+| 10 | $1.1 \times 10^{10}$ | 3 horas | 11 TB |
+| 12 | $1.1 \times 10^{12}$ | 13 días | 1.1 PB |
+| 14 | $1.1 \times 10^{14}$ | 3.5 años | 111 PB |
+| 16 | $1.1 \times 10^{16}$ | 350 años | 11 EB |
+
+</div>
 
 <style>
-table.compacta td { padding-top: 7px !important; padding-bottom: 7px !important; font-variant-numeric: tabular-nums; }
+.compacta td { padding-top: 7px !important; padding-bottom: 7px !important; font-variant-numeric: tabular-nums; }
 </style>
 
 <!--
@@ -1165,18 +1180,23 @@ Ni siquiera un nivel: con $b = 10$, cada nivel necesita **diez veces** más memo
 
 # Tabla comparativa
 
-<table class="compacta" style="font-size: 21px">
-<thead><tr><th>Algoritmo</th><th>¿Completo?</th><th>¿Óptimo?</th><th>Tiempo</th><th>Memoria</th></tr></thead>
-<tbody>
-<tr><td>A lo ancho</td><td>Sí ¹</td><td>Sí ³</td><td>$O(b^{d})$</td><td>$O(b^{d})$</td></tr>
-<tr><td>Costo uniforme</td><td>Sí ¹ ²</td><td>Sí</td><td>$O(b^{1+\lfloor C^*/\epsilon \rfloor})$</td><td>$O(b^{1+\lfloor C^*/\epsilon \rfloor})$</td></tr>
-<tr><td>A lo profundo</td><td>No ⁴</td><td>No</td><td>$O(b^{m})$</td><td>$O(b\,m)$</td></tr>
-<tr><td>Profundidad limitada</td><td>No</td><td>No</td><td>$O(b^{\ell})$</td><td>$O(b\,\ell)$</td></tr>
-<tr><td>Profundidad iterativa</td><td>Sí ¹</td><td>Sí ³</td><td>$O(b^{d})$</td><td>$O(b\,d)$</td></tr>
-</tbody>
-</table>
+<div class="compacta" style="font-size: 21px">
 
-<p class="pequeno tenue" style="margin-top: 16px">¹ Si $b$ es finito. ² Si todo paso cuesta al menos $\epsilon > 0$. ³ Si todos los pasos cuestan lo mismo. ⁴ En un espacio finito, sí lo es si se evitan los ciclos. $\ell$: límite de profundidad. La memoria de a lo profundo y sus variantes es la de la versión que no guarda alcanzados.</p>
+| Algoritmo | ¿Completo? | ¿Óptimo? | Tiempo | Memoria |
+|---|---|---|---|---|
+| A lo ancho | Sí ¹ | Sí ³ | $O(b^{d})$ | $O(b^{d})$ |
+| Costo uniforme | Sí ¹ ² | Sí | $O(b^{1+\lfloor C^*/\epsilon \rfloor})$ | $O(b^{1+\lfloor C^*/\epsilon \rfloor})$ |
+| A lo profundo | No ⁴ | No | $O(b^{m})$ | $O(b\,m)$ |
+| Profundidad limitada | No | No | $O(b^{\ell})$ | $O(b\,\ell)$ |
+| Profundidad iterativa | Sí ¹ | Sí ³ | $O(b^{d})$ | $O(b\,d)$ |
+
+</div>
+
+<div class="pequeno tenue" style="margin-top: 16px">
+
+¹ Si $b$ es finito. ² Si todo paso cuesta al menos $\epsilon > 0$. ³ Si todos los pasos cuestan lo mismo. ⁴ En un espacio finito, sí lo es si se evitan los ciclos. $\ell$: límite de profundidad. La memoria de a lo profundo y sus variantes es la de la versión que no guarda alcanzados.
+
+</div>
 
 <!--
 Russell y Norvig, 4.ª ed., figura 3.15. El exponente de costo uniforme: en el peor caso, cada paso cuesta ε y la solución óptima está a C*/ε pasos. Si todos los costos son iguales, queda b^(d+1): un nivel más que a lo ancho, por hacer la prueba de meta al sacar.

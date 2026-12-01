@@ -21,6 +21,18 @@ for (const f of readdirSync(P).filter(f => /^s\d\d-.*\.md$/.test(f) && f.include
     try { katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: false, macros: { ...macros } }) }
     catch (e) { errores++; console.log(`${f}: ${e.message.split('\n')[0]}\n    ${tex.trim().slice(0, 120)}`) }
   }
+  // Slidev no procesa Markdown (ni fórmulas) dentro de un bloque HTML: desde una línea que empieza con
+  // <p>, <td>, <table>, etc. hasta la siguiente línea en blanco. Ahí un $...$ sale como texto.
+  // Solución: dejar una línea en blanco después de la etiqueta (<div>) o usar una tabla Markdown.
+  const bloque = /^\s*<\/?(p|div|table|thead|tbody|tr|td|th|ul|ol|li|h[1-6]|section|blockquote)[\s>\/]/i
+  let dentro = false
+  readFileSync(join(P, f), 'utf8').replace(/```[\s\S]*?```/g, m => m.replace(/[^\n]/g, ' ')).split('\n').forEach((l, i) => {
+    if (!l.trim()) { dentro = false; return }
+    if (bloque.test(l)) dentro = true
+    if (dentro && /(?<![\\$])\$[^$\n]+?\$/.test(l)) {
+      errores++; console.log(`${f}:${i + 1}: fórmula dentro de un bloque HTML (no se renderiza)\n    ${l.trim().slice(0, 120)}`)
+    }
+  })
 }
 console.log(errores ? `${errores} errores` : 'Sin errores de KaTeX')
 process.exit(errores ? 1 : 0)
