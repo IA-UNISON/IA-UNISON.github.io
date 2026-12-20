@@ -1,6 +1,6 @@
 # Notas para continuar el trabajo con Claude Code
 
-Última actualización: 2026-11-28. Este archivo está en un **repositorio público**: aquí no van
+Última actualización: 2026-12-20. Este archivo está en un **repositorio público**: aquí no van
 soluciones, enunciados de quizzes o exámenes, calificaciones ni tokens. Lo privado vive en
 `IA-UNISON/profesores`.
 
@@ -8,6 +8,29 @@ Al empezar una sesión en otra computadora, pídele a Claude: *«Lee `.claude/NO
 `presentaciones/NOTACION.md` antes de empezar»*. La memoria automática de Claude no viaja entre
 computadoras; lo esencial está aquí. Al final de cada sesión se agrega una entrada a
 `.claude/BITACORA.md` y, si cambió el estado o un acuerdo, se actualiza este archivo.
+
+## 0. Preparar otra computadora
+
+Requisitos: git, `gh` con sesión iniciada (`gh auth login`), uv y Node.js ≥ 24; LaTeX para los PDF de
+los quizzes. Los repos van lado a lado en la misma carpeta. La rama por omisión del sitio es
+`master` (Jekyll, viejo), así que hay que pedir `desarrollo-2027`:
+
+```bash
+mkdir -p version-2027/plantillas && cd version-2027
+gh repo clone IA-UNISON/IA-UNISON.github.io -- -b desarrollo-2027
+gh repo clone IA-UNISON/profesores
+gh repo clone IA-UNISON/lab03-busqueda plantillas/lab03-busqueda
+(cd IA-UNISON.github.io && uv sync --group dev && npm install && uv run pytest -q)
+(cd profesores && uv sync && uv run pytest -q)
+```
+
+Si ya estaban clonados: `git pull` en cada uno antes de empezar, y push al terminar (preguntando).
+Abrir Claude Code en `version-2027/` y pedirle que lea este archivo, `presentaciones/NOTACION.md`
+y la última entrada de `.claude/BITACORA.md`.
+
+**No está en GitHub** (solo en la Mac del profesor, copiar a mano si hace falta): `reportes/`
+(reporte de diseño del curso) y `repos-historicos/` (clones de los repos de la organización
+IA-UNISON; se pueden volver a clonar).
 
 ## 1. Contexto
 
@@ -23,12 +46,11 @@ computadoras; lo esencial está aquí. Al final de cada sesión se agrega una en
 
 ## 2. Estado actual
 
-- 2026-11-28: esqueleto en la rama local `desarrollo-2027` (sin push). Sitio Astro con inicio,
-  temario de 14 + 1 semanas, página por semana, laboratorios, evaluación, política de IA,
-  bibliografía y «Cómo entregar». Tema Slidev con el motivo `MotivoGrafo` (grafo + camino de la
-  búsqueda) y la plantilla `s00-00-plantilla.md`. Pruebas y construcción pasan.
-- Etiqueta local `legado-2026` en el último commit del sitio Jekyll (`master`), sin push.
-- Ninguna semana tiene material todavía (`materiales.ts` vacío).
+- 2026-12-20: rama `desarrollo-2027` publicada en GitHub y en la vista previa. Esqueleto del sitio
+  completo (Astro + tema Slidev con `MotivoGrafo` y la plantilla `s00-00-plantilla.md`).
+- **Semana 4 completa**; las demás semanas no tienen material todavía.
+- Lab 3 piloto terminado, con su plantilla pública en `IA-UNISON/lab03-busqueda`.
+- Etiqueta `legado-2026` solo local en la Mac; es el commit `71a1f19`, donde sigue `master` en GitHub.
 
 ## 3. Qué falta / siguientes pasos
 
@@ -54,7 +76,7 @@ Fase 0 · Cimientos
 - Eduardo Acuña (`eduardo-acuna-unison`) sigue como owner de IA-UNISON a propósito: ha impartido
   el curso y puede volver a darlo, así que ver `profesores` es correcto.
 
-Fase 1 · Entregas (en curso, 2026-11-28). Hecho en `profesores` (sin commit todavía):
+Fase 1 · Entregas (en curso, 2026-11-28). Hecho en `profesores`:
 - `herramientas/`: `plantillas.py` (generador), `calificador.py` (plugin pytest, marcador
   `puntos(n)`), `inscribir`, `repartir`, `cerrar`, `recolectar`, `sorteo`,
   `publicar_calificaciones`, `comun.py`. Todos con `--simular`/`--solo`/`--grupo` y confirmación.
@@ -64,7 +86,7 @@ Fase 1 · Entregas (en curso, 2026-11-28). Hecho en `profesores` (sin commit tod
   heurísticas admisibles no consistentes (reabre estados), 8-puzzle (2 heurísticas), mapas con
   terreno y diagonales (`h_mapa`; Manhattan no es admisible), y el «repartidor» que el alumno
   modela (estado libre) con 2 heurísticas. 53 puntos públicos + 34 ocultos; `rubrica.md` (30).
-  Plantilla generada localmente en `version-2027/plantillas/lab03-busqueda` (sin publicar).
+  Plantilla generada localmente en `version-2027/plantillas/lab03-busqueda` y publicada.
 - Calificación por lab: 70 autocalificador + 30 rúbrica, × factor de defensa. En Actions el
   alumno solo ve pasa/falla de las públicas. «Mejor 80 %» interpretado como mejores 6 de 8
   (`labs_contar` en `semestre.yml`; confirmar).
@@ -72,8 +94,7 @@ Fase 1 · Entregas (en curso, 2026-11-28). Hecho en `profesores` (sin commit tod
 - Al recolectar se arma una copia limpia: plantilla + ocultas + solo los archivos `editables`
   del alumno (pruebas, pyproject y `problema.py` siempre los originales). Ejecuta código de los
   alumnos localmente (con tiempo límite).
-Falta: publicar la plantilla (`plantillas.py lab03 --publicar`, crea repo público
-`IA-UNISON/lab03-busqueda`), y la prueba real con Samuel + cuentas de prueba que cree el profesor
+Falta: la prueba real con Samuel + cuentas de prueba que cree el profesor
 (inscribir → repartir → push → cerrar → recolectar → sorteo → expediente), usando un semestre de
 prueba aparte (`semestres/<prueba>/`) para no ensuciar 2027-1.
 
@@ -95,6 +116,8 @@ Fase 3 · el resto, con 2 semanas de ventaja.
   `desarrollo-2027` (vista previa) y PR que aprueba el otro profesor.
 - Antes de `git push`, merge o cualquier acción en GitHub (crear repos, invitar, etc.), preguntar.
   Commits en español, descriptivos.
+- **Mínimo privilegio:** nunca pedir que se amplíen los permisos del token de `gh`; las acciones de
+  administración las hace el profesor desde la web.
 - **Nada privado en este repo** (`tests/test_sin_privado.py` y `.gitignore` lo vigilan).
 - **Fechas siempre relativas** (semana N). Nunca fechas de calendario en el sitio: puede haber
   huelga. Las fechas reales se pasan como argumento a los scripts y se anuncian en Discussions.

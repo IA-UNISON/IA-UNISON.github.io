@@ -39,3 +39,28 @@
   ayuda de dos subagentes en paralelo y revisadas (KaTeX, construcción, desborde, capturas).
 - Pendiente: revisión de Samuel por PR; decidir si el quiz 2 incluye la semana 3; taller
   «Python para búsqueda» (heapq, frozenset) para la sesión 3; revisar que el lab 1 enseñe el flujo de entrega.
+
+## 2026-12-01 · Corrección en la semana 4 (Mac)
+
+- Las fórmulas dentro de bloques HTML no se renderizaban en `s04-01-resolver-buscando`: se
+  reescribieron para que Slidev las procese, y `revisar_katex.mjs` ahora detecta ese caso
+  (commit `2400e3b`).
+
+## 2026-12-20 · Traspaso a otra computadora (Mac)
+
+Sin material nuevo. `IA-UNISON.github.io` (`desarrollo-2027`), `profesores` (`main`) y la plantilla
+`lab03-busqueda` (`main`) están en GitHub, sin cambios locales pendientes. Cómo preparar la otra
+computadora: `NOTAS.md` §0.
+
+**Dónde vamos:** fase 2. La semana 4 está completa y es el modelo; faltan las semanas 1, 2 y 3.
+
+**Siguiente paso:** bloque de la semana 1, siguiendo `profesores/bloques/README.md` (piezas y
+definición de «terminado») y con `s04-*` como ejemplo.
+
+**Pendientes abiertos:**
+- Revisión de la semana 4 por Samuel (PR).
+- Decidir si el quiz 2 incluye la semana 3.
+- Taller «Python para búsqueda» (heapq, frozenset) para la sesión 3.
+- Revisar que el lab 1 enseñe el flujo de entrega.
+- Prueba real del flujo de entregas con Samuel y cuentas de prueba, en un semestre aparte.
+- Decisiones del profesor: `NOTAS.md` §6.
